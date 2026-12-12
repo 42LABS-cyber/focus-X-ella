@@ -1,0 +1,10 @@
+{
+  "name": "FOCUS X-ELLA",
+  "short_name": "FOCUS X-ELLA",
+  "description": "Innovating Today. Empowering Tomorrow.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071a31",
+  "theme_color": "#071a31",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
