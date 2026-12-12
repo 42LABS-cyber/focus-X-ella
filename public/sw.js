@@ -1,5 +1,5 @@
-const CACHE = "focus-x-ella-v1";
-const APP_SHELL = ["/", "/manifest.json", "/icon.svg", "/offline"];
+const CACHE = "focus-x-ella-v1.2";
+const APP_SHELL = ["/", "/manifest.json", "/icon.svg", "/focus-x-ella-logo.svg", "/focus-x-ella-mark.svg", "/offline"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
