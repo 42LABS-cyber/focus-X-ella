@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import "../portal.css";
+import "../../portal.css";
 
 const ADMIN_EMAIL = "e45971854@gmail.com";
 
