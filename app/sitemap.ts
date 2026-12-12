@@ -1,1 +1,2 @@
-import type { MetadataRoute } from "next"; export default function sitemap(): MetadataRoute.Sitemap { return ["","/privacy","/terms"].map(path => ({ url: `https://focusxella.com${path}`, lastModified: new Date() })); }
+import type { MetadataRoute } from "next";
+export default function sitemap():MetadataRoute.Sitemap{return ["","/smart-x-shopping","/privacy","/terms"].map(path=>({url:`https://focusxella.com${path}`,lastModified:new Date(),changeFrequency:path===""?"weekly":"monthly",priority:path===""?1:path==="/smart-x-shopping"?.9:.4}));}
