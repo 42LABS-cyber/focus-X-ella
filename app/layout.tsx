@@ -2,14 +2,13 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PwaRegister from "./pwa-register";
 export const metadata: Metadata = {
-  title: { default: "FOCUS X-ELLA | Innovating Today. Empowering Tomorrow.", template: "%s | FOCUS X-ELLA" },
-  description: "FOCUS X-ELLA is a technology and innovation company building practical digital solutions, products and services for Uganda and beyond.",
-  applicationName: "FOCUS X-ELLA",
-  manifest: "/manifest.json",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "FOCUS X-ELLA" },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" }
+ metadataBase:new URL("https://focusxella.com"),
+ title:{default:"FOCUS X-ELLA | Innovating Today. Empowering Tomorrow.",template:"%s | FOCUS X-ELLA"},
+ description:"Focus X-Ella is a Uganda-first technology company developing digital products, websites, mobile applications and practical software solutions for businesses and communities.",
+ applicationName:"FOCUS X-ELLA",manifest:"/manifest.json",alternates:{canonical:"/"},
+ openGraph:{type:"website",locale:"en_UG",url:"https://focusxella.com",siteName:"FOCUS X-ELLA",title:"FOCUS X-ELLA | Innovating Today. Empowering Tomorrow.",description:"We build innovative digital solutions that connect people, empower businesses and transform ideas into technology."},
+ twitter:{card:"summary_large_image",title:"FOCUS X-ELLA",description:"Innovating Today. Empowering Tomorrow."},
+ appleWebApp:{capable:true,statusBarStyle:"default",title:"FOCUS X-ELLA"},icons:{icon:"/icon.svg",apple:"/icon.svg"}
 };
-export const viewport: Viewport = { themeColor: "#071a31", width: "device-width", initialScale: 1 };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><PwaRegister />{children}</body></html>;
-}
+export const viewport:Viewport={themeColor:"#071a31",width:"device-width",initialScale:1};
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en"><body><PwaRegister/>{children}</body></html>}
