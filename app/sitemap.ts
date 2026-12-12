@@ -1,2 +1,2 @@
 import type { MetadataRoute } from "next";
-export default function sitemap():MetadataRoute.Sitemap{return ["","/smart-x-shopping","/privacy","/terms"].map(path=>({url:`https://focusxella.com${path}`,lastModified:new Date(),changeFrequency:path===""?"weekly":"monthly",priority:path===""?1:path==="/smart-x-shopping"?.9:.4}));}
+export default function sitemap():MetadataRoute.Sitemap{return ["","/smart-x-shopping","/privacy","/terms"].map(path=>({url:`https://focus-x-ella-git-main-bot42s54n95-8381s-projects.vercel.app${path}`,lastModified:new Date(),changeFrequency:path===""?"weekly":"monthly",priority:path===""?1:path==="/smart-x-shopping"?.9:.4}));}
