@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "FOCUS X-ELLA CONTROL CENTER",
+  "short_name": "FOCUS X-ELLA",
+  "description": "Central workspace for Focus X-Ella operations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
