@@ -1,0 +1,1 @@
+export default function Offline(){return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#071a31",color:"white",fontFamily:"sans-serif",textAlign:"center"}}><div><h1>You're offline.</h1><p>Reconnect to the internet and try again.</p><a href="/" style={{color:"#57d7e5"}}>Return to FOCUS X-ELLA</a></div></main>}
