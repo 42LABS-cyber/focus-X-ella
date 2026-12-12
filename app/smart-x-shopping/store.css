@@ -31,3 +31,4 @@
 .sxs-modal{border-radius:0}
 .sxs-toast{background:#171717}
 @keyframes fxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.sxs-version{display:inline-block;margin-left:10px;padding:5px 8px;border:1px solid #ffffff55;color:#d8ccff;font-size:8px;letter-spacing:.14em}.sxs-logo-mark{animation:fxFloat 5s ease-in-out infinite}
