@@ -30,3 +30,52 @@
 .footer-top{width:100%;display:grid;grid-template-columns:1fr 1.3fr auto;gap:35px;align-items:center}.footer-top>p{font-size:12px;line-height:1.8;color:#a9bfd1;max-width:480px}.footer-social{display:flex;flex-direction:column;gap:12px;font-size:11px;color:#a9d6ef}.footer-links{width:100%;padding:20px 0;border-top:1px solid #ffffff20}
 @media(max-width:900px){.timeline{grid-template-columns:1fr 1fr}.mission-grid{grid-template-columns:1fr 1fr}.partnership{grid-template-columns:1fr;gap:20px}.newsletter{padding-left:7vw;padding-right:7vw;gap:35px}.footer-top{grid-template-columns:1fr 1fr}.footer-social{grid-column:1/-1;flex-direction:row}}
 @media(max-width:700px){.nav{max-height:calc(100vh - 72px);overflow:auto}.nav .icon-button{align-self:flex-start}.hero-brandline{font-size:11px}.hero-actions .button{width:100%}.scroll-cue{display:none}.mission-grid,.values,.dynamic-grid,.newsletter,.form-grid{grid-template-columns:1fr}.values-heading{grid-column:1}.values>div:not(.values-heading),.values>div:nth-child(3n){border-left:0;padding-left:0}.timeline{grid-template-columns:1fr}.product-top{align-items:flex-start;flex-direction:column}.product-card-foot{align-items:flex-start;flex-direction:column}.product-cta{align-items:flex-start;flex-direction:column;gap:12px}.service-row{grid-template-columns:28px 1fr 25px}.service-row>div{grid-column:2}.service-row a{grid-column:3;grid-row:1}.compact-form{padding:19px}.full-field{grid-column:1}.newsletter{padding:65px 7vw}.newsletter-row{flex-direction:column;gap:8px}.newsletter-row button{padding:14px}.faq-list summary{grid-template-columns:35px 1fr 22px;font-size:13px}.faq-list details p{margin-left:35px;margin-right:20px}.footer-top{grid-template-columns:1fr}.footer-social{grid-column:1;flex-direction:row}.search-panel{right:4vw;top:66px}}
+
+/* FOCUS X-ELLA 1.2 — editorial visual system inspired by the approved wireframe */
+:root{--navy:#171717;--navy2:#252525;--ink:#171717;--muted:#666;--blue:#4930a6;--cyan:#6c78f0;--paper:#f0f0f0;--line:#dedede}
+.header{background:#fff;color:#171717;border-bottom:1px solid #e6e6e6}
+.brand-mark.brand-logo{width:48px;height:48px;object-fit:contain;border-radius:0;background:transparent;box-shadow:none;padding:2px}
+.brand b,.nav a:hover,.text-link,.product-bottom>a,.product-card-foot a,.product-cta a{color:#4c35a8}
+.nav .nav-cta{background:#171717;border-radius:0}
+.hero{background:#171717;min-height:700px;padding-top:115px;padding-bottom:90px}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 76% 48%,#5030a72e,transparent 36%),linear-gradient(120deg,transparent 45%,#ffffff08);pointer-events:none}
+.hero-gridlines{opacity:.08;background-size:84px 84px}
+.hero-glow{background:#6548dc22;filter:blur(95px)}
+.hero h1 em{background:linear-gradient(90deg,#a58cff,#6b8cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.eyebrow{color:#c7baff}.eyebrow i{background:#a78bfa;box-shadow:0 0 15px #8b5cf6}
+.hero-brandline{color:#c9c0ff}
+.hero-art{width:440px;height:440px}
+.orbit{border-color:#b9a9ff55;animation:fxOrbit 22s linear infinite}
+.orbit-two{animation:fxOrbit 28s linear infinite reverse}
+.orb-core{inset:105px;background:radial-gradient(circle at 35% 25%,#bca5ff,#5540bd 48%,#171717 82%);box-shadow:0 0 95px #7353e866,inset 0 0 28px #ffffff55}
+.logo-core img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 5px 24px #100d40aa);animation:fxFloat 5s ease-in-out infinite}
+.float-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:0}
+.card-a{animation:fxFloat 6s ease-in-out infinite}
+.card-b{animation:fxFloat 7s ease-in-out infinite reverse}
+.button{border-radius:0}.primary{background:#4d35aa}.secondary{border-color:#ffffff70}
+.ticker{background:#e9e9e9;color:#222}
+.section{scroll-margin-top:85px}
+.about,.services,.insights,.faq-section{background:#fff}
+.products,.careers,.quote-section,.partnership,.projects-section{background:#ededed}
+.section h2 em,.contact h2 em,.partnership-copy h2 em{color:#4d35aa}
+.section-kicker,.micro-label,.values b,.timeline-item>b,.service-row>span{color:#4d35aa}
+.product-card{border:0;background:#fff;box-shadow:0 12px 35px #0000000a}
+.product-visual{background:linear-gradient(135deg,#242424,#3c3c3c);border-radius:0}
+.visual-ring{border-color:#a99aff77}
+.visual-word{color:#fff}
+.mission-grid article,.compact-form,.mini-card{border-radius:0}
+.mission-grid article{background:#eee}
+.service-row{border-color:#d7d7d7}
+.innovation{background:#171717}
+.innovation-stamp{border-color:#a78bfa80;color:#c5b5ff}
+.compact-form{box-shadow:0 15px 40px #00000008}
+.newsletter{background:#252525}
+.contact{background:#e8e8e8}
+.contact-form{border:0;box-shadow:0 12px 35px #0000000a}
+footer{background:#171717}
+.version-chip{display:inline-flex;margin-left:12px;padding:5px 8px;border:1px solid #ffffff50;color:#d6caff;font:9px 'DM Mono';letter-spacing:.12em}
+.scroll-cue{color:#c0b5f4}
+.mini-card img{filter:saturate(.8)}
+@keyframes fxOrbit{to{transform:rotate(332deg) scaleY(.65)}}
+@keyframes fxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:700px){.hero{min-height:680px}.hero-art{opacity:.25}.version-chip{margin:8px 0 0}.brand-mark.brand-logo{width:42px;height:42px}}
