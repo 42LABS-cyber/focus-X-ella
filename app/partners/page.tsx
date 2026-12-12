@@ -1,0 +1,17 @@
+"use client";
+import { useEffect,useState } from "react";
+import { supabase } from "@/lib/supabase";
+import "./../portal.css";
+type Project={id:string;name:string;slug:string;summary?:string|null;description?:string|null;status:string};
+export default function PartnerPortal(){
+ const [user,setUser]=useState<any>(null),[ready,setReady]=useState(false),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false),[projects,setProjects]=useState<Project[]>([]);
+ const db=supabase();
+ useEffect(()=>{db.auth.getUser().then(({data})=>{setUser(data.user);setReady(true);});},[]);
+ async function load(){setBusy(true);setError("");const {data,error}=await db.from("projects").select("id,name,slug,summary,description,status").eq("partner_visible",true).order("name");if(error)setError(error.message);else setProjects(data||[]);setBusy(false);}
+ useEffect(()=>{if(user)load();},[user]);
+ async function signIn(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");const {data,error}=await db.auth.signInWithPassword({email,password});if(error)setError(error.message);else setUser(data.user);setBusy(false);}
+ async function logout(){await db.auth.signOut();setUser(null);setProjects([]);}
+ if(!ready)return <div className="portal"><div className="portal-wrap">Loading partner portal…</div></div>;
+ if(!user)return <main className="portal"><div className="portal-card portal-login"><div className="portal-brand" style={{color:"#0b2948"}}>FOCUS X-ELLA <small>PARTNER PORTAL</small></div><h1>Partner sign in</h1><p className="portal-muted">Access the projects and updates assigned to your account.</p><form className="portal-form" onSubmit={signIn}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<div className="portal-error">{error}</div>}<button disabled={busy}>{busy?"Signing in…":"Sign in"}</button></form></div></main>;
+ return <main className="portal"><header className="portal-head"><div className="portal-brand">FOCUS X-ELLA <small>PARTNER WORKSPACE</small></div><div>{user.email} <button onClick={logout} style={{marginLeft:12}}>Sign out</button></div></header><div className="portal-wrap"><div className="portal-title"><div><div className="portal-muted">PARTNER AREA / PROJECTS</div><h1>Your workspace</h1><div className="portal-muted">Only projects assigned to your account are available here.</div></div></div>{error&&<div className="portal-error">{error}</div>}{busy?<div className="portal-card portal-empty">Loading your assigned projects…</div>:projects.length===0?<div className="portal-card portal-empty">No projects have been assigned to this account yet. Contact your FOCUS X-ELLA administrator if you think this is incorrect.</div>:<div className="portal-grid">{projects.map(p=><article className="portal-card" key={p.id}><div className="portal-muted">PROJECT · {p.status.toUpperCase()}</div><h2>{p.name}</h2><p>{p.summary||p.description||"Project information will be shared here."}</p><div className="portal-muted">Reference: {p.slug}</div></article>)}</div>}</div><div className="portal-footer">FOCUS X-ELLA · Partner workspace</div></main>;
+}
