@@ -1,5 +1,6 @@
 "use client";
-import {FormEvent,useEffect,useMemo,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
+import type {FormEvent} from "react";
 import {supabase} from "@/lib/supabase";
 const nav=[["Home","#home"],["About Us","#about"],["Products","#products"],["Services","#services"],["Innovation","#innovation"],["Careers","#careers"],["Contact","#contact"]];
 const products=[{name:"SMART X SHOPPING",type:"Digital commerce",status:"Storefront live · catalogue setup underway",state:"live",mark:"SX",copy:"A digital marketplace connecting buyers and businesses through product discovery and commerce tools.",features:["Product discovery and shopping tools","Business promotion and marketplace features","Shopping cart and wishlist foundations","Designed for regional and international growth"],href:"/smart-x-shopping"},{name:"UGANDA SCHOOL ASSOCIATION",type:"Education technology",status:"Planned",state:"planned",mark:"USA",copy:"A planned platform designed to connect schools, students, parents and other education stakeholders.",features:["A connected education community","School and stakeholder discovery","Digital information and communication"],href:"#contact"}];
