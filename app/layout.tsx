@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PwaRegister from "./pwa-register";
+import SiteTools from "./site-tools";
 export const metadata: Metadata = {
  metadataBase:new URL("https://focus-x-ella-git-main-bot42s54n95-8381s-projects.vercel.app"),
  title:{default:"FOCUS X-ELLA v1.2 | Innovating Today. Empowering Tomorrow.",template:"%s | FOCUS X-ELLA"},
@@ -11,4 +12,4 @@ export const metadata: Metadata = {
  appleWebApp:{capable:true,statusBarStyle:"default",title:"FOCUS X-ELLA"},icons:{icon:"/icon.svg",apple:"/icon.svg"}
 };
 export const viewport:Viewport={themeColor:"#071a31",width:"device-width",initialScale:1};
-export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en"><body><PwaRegister/>{children}</body></html>}
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en"><body><PwaRegister/><SiteTools/>{children}</body></html>}
