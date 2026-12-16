@@ -1,0 +1,22 @@
+create table if not exists public.member_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email text not null,
+  display_name text,
+  whatsapp_contact text not null,
+  contact_kind text not null check (contact_kind in ('phone','username')),
+  channel_follow_confirmed boolean not null default false,
+  channel_follow_confirmed_at timestamptz,
+  registered_apps text[] not null default '{}'::text[],
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.member_profiles enable row level security;
+revoke all on public.member_profiles from anon;
+grant select, insert, update on public.member_profiles to authenticated;
+create policy "Members can read their own profile" on public.member_profiles
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "Members can create their own profile" on public.member_profiles
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "Members can update their own profile" on public.member_profiles
+  for update to authenticated using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
