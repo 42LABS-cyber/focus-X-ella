@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Room, RoomEvent, Track } from "livekit-client";
+import { Room, RoomEvent } from "livekit-client";
 import { supabase } from "@/lib/supabase";
 
 type Props = { bookingId: string; onClose: () => void };
