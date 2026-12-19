@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 type Tutor = {
   id:string; user_id:string; display_name:string; headline:string; bio:string;
   subjects:string[]; languages:string[]; private_price:number; group_price:number; currency:string;
-  application_status:string; onboarding_fee_amount:number|null; onboarding_fee_status:string;
+  application_status:string; onboarding_fee_amount:number|null; onboarding_fee_currency:string; onboarding_fee_status:string;
 };
 type Booking = {
   id:string; tutor_user_id:string; learner_user_id:string; lesson_type:"private"|"group";
