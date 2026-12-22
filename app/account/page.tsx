@@ -14,6 +14,9 @@ export default function AccountPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
+  const [username, setUsername] = useState("");
+  const [bio, setBio] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("");
   const [contact, setContact] = useState("");
   const [kind, setKind] = useState<"phone" | "username">("phone");
   const [followed, setFollowed] = useState(false);
@@ -49,6 +52,13 @@ export default function AccountPage() {
         setMessage("You are signed in, but your member profile could not be loaded. Please try again.");
         setMessageType("error");
         return;
+      }
+      const { data: publicProfile } = await supabase().from("public_member_profiles").select("username,display_name,bio,avatar_url").eq("user_id", user.id).maybeSingle();
+      if (publicProfile) {
+        setUsername(publicProfile.username || "");
+        setDisplayName(publicProfile.display_name || "");
+        setBio(publicProfile.bio || "");
+        setAvatarUrl(publicProfile.avatar_url || "");
       }
       if (profile) {
         setContact(profile.whatsapp_contact || "");
@@ -139,6 +149,11 @@ export default function AccountPage() {
       setMessageType("error");
       return;
     }
+    if (!/^[a-zA-Z0-9_]{3,24}$/.test(username.trim())) {
+      setMessage("Choose a username with 3–24 letters, numbers or underscores.");
+      setMessageType("error");
+      return;
+    }
     setBusy(true);
     setMessage("");
     const db = supabase();
@@ -162,6 +177,22 @@ export default function AccountPage() {
       registered_apps: apps,
       updated_at: new Date().toISOString()
     }, { onConflict: "user_id" });
+    if (!error) {
+      const { error: publicError } = await db.from("public_member_profiles").upsert({
+        user_id: user.id,
+        username: username.trim(),
+        display_name: displayName.trim() || user.user_metadata?.full_name || user.email?.split("@")[0] || "Member",
+        bio: bio.trim() || null,
+        avatar_url: avatarUrl.trim() || null,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (publicError) {
+        setBusy(false);
+        setMessage(publicError.code === "23505" ? "That username is already taken. Choose another one." : "Your private account details saved, but your public profile could not be saved. Please check your profile details and try again.");
+        setMessageType("error");
+        return;
+      }
+    }
     setBusy(false);
     if (error) {
       setMessage(error.message.includes("row-level security")
@@ -230,8 +261,17 @@ export default function AccountPage() {
           <p className="account-copy">You are signed in. Complete or update your member profile below.</p>
           <div className="account-email"><span>SIGNED-IN EMAIL</span><strong>{user.email}</strong></div>
           <form onSubmit={saveProfile}>
+            <label>Public username
+              <input value={username} onChange={e => setUsername(e.target.value)} placeholder="e.g. 42_member" minLength={3} maxLength={24} required />
+            </label>
             <label>Display name
               <input value={displayName || user.user_metadata?.full_name || user.user_metadata?.name || ""} onChange={e => setDisplayName(e.target.value)} placeholder="Your name"/>
+            </label>
+            <label>Profile photo URL (optional)
+              <input type="url" value={avatarUrl} onChange={e => setAvatarUrl(e.target.value)} placeholder="https://example.com/photo.jpg" />
+            </label>
+            <label>About you (public bio)
+              <textarea value={bio} onChange={e => setBio(e.target.value)} placeholder="Tell other members a little about yourself" rows={4} maxLength={280} />
             </label>
             <label>WhatsApp contact type
               <select value={kind} onChange={e => setKind(e.target.value as "phone" | "username")}>
@@ -246,10 +286,11 @@ export default function AccountPage() {
             <label className="account-check"><input type="checkbox" checked={followed} onChange={e => setFollowed(e.target.checked)}/> I have followed the channel and agree to complete registration.</label>
             <button className="account-primary" type="submit" disabled={busy || !followed}>{busy ? "Saving profile…" : saved ? "Update member profile" : "Complete registration"}</button>
           </form>
+          <a className="account-channel" href="/members">Browse member profiles ↗</a>
           <button className="account-signout" onClick={signOut} disabled={busy}>Sign out</button>
         </>}
         {message && <p className={"account-message " + messageType} role="status" aria-live="polite">{message}</p>}
-        <p className="account-privacy">Your profile is stored securely. You can access and update only your own account.</p>
+        <p className="account-privacy">Your profile is stored securely. You can update your own profile. Other signed-in members can view your public username, display name, photo and bio; your email and WhatsApp contact remain private.</p>
       </section>
       <style jsx>{`
         .account-page{min-height:100vh;padding:32px 18px 70px;background:radial-gradient(circle at 20% 0,#d8efff,transparent 40%),#f4f8fc;color:#10243a;font-family:Arial,sans-serif}
@@ -276,7 +317,7 @@ export default function AccountPage() {
         .account-signout{display:block;margin:15px auto 0;background:transparent;border:0;color:#60758b;text-decoration:underline;cursor:pointer}
         .account-message{padding:12px;border-radius:10px;line-height:1.5;font-size:13px}
         .account-message.success{background:#eaf8f0;color:#12643c}.account-message.error{background:#fff0ef;color:#a12d26}.account-message.info{background:#eef7ff;color:#164d7e}
-        .account-privacy{font-size:11px;color:#8292a4;line-height:1.6;margin-top:24px}
+        textarea{display:block;width:100%;margin-top:8px;border:1px solid #cbd9e7;border-radius:10px;padding:13px;font:inherit;background:#fff;color:#10243a;resize:vertical}\n        .account-privacy{font-size:11px;color:#8292a4;line-height:1.6;margin-top:24px}
         @media(max-width:520px){.account-card{padding:24px 19px}.account-page{padding-left:14px;padding-right:14px}}
       `}</style>
     </main>
